@@ -1,0 +1,28 @@
+title: PowerShell Encoded Command Execution
+id: 3f6a1e2b-9c47-4d8a-b1a5-7e2d94c0f318
+status: experimental
+description: Detects powershell.exe launched with an encoded command flag, commonly used to hide payloads from casual log review.
+references:
+    - https://turkisecurity.com/posts/detecting-encoded-powershell/
+author: Turki Almalki
+date: 2026-07-17
+tags:
+    - attack.execution
+    - attack.defense-evasion
+    - attack.t1059.001
+    - attack.t1027
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\powershell.exe'
+    selection_flag:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+    condition: selection_img and selection_flag
+falsepositives:
+    - Configuration management and RMM tools that push encoded commands (SCCM, Intune scripts)
+    - Vendor installers wrapping PowerShell steps
+level: medium

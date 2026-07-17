@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  yara:
+    name: Compile YARA rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install YARA
+        run: sudo apt-get update && sudo apt-get install -y yara
+      - name: Compile every rule
+        run: |
+          set -e
+          shopt -s nullglob
+          files=(yara/*.yar yara/*.yara)
+          if [ ${#files[@]} -eq 0 ]; then echo "No YARA rules found" && exit 1; fi
+          for f in "${files[@]}"; do
+            echo "::group::$f"
+            yara --fail-on-warning "$f" /dev/null
+            echo "::endgroup::"
+          done
+
+  sigma:
+    name: Validate Sigma rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sigma-cli
+        run: pip install sigma-cli
+      - name: Validate rules
+        run: sigma check sigma/
