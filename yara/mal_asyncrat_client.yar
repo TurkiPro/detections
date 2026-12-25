@@ -1,4 +1,4 @@
-rule AsyncRAT_Client
+rule MAL_AsyncRAT_Client
 {
     meta:
         author      = "Turki Almalki"
