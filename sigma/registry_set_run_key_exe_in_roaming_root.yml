@@ -3,6 +3,7 @@ id: 41e89235-df81-4371-a7d7-f72ad02376e2
 status: experimental
 description: Detects a Run key value that starts a program sitting directly in AppData\Roaming, not in a vendor folder. Meant for hunting, covers more than AsyncRAT.
 references:
+    - https://turkisecurity.com/posts/asyncrat-googleupdate/
     - https://bazaar.abuse.ch/sample/047789a2bfe09197bc3b8023d0ac23f932fe20d7d4db49cfd3f39a96988348ac/
 author: Turki Almalki
 date: 2026-12-24

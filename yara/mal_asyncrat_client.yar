@@ -4,6 +4,7 @@ rule MAL_AsyncRAT_Client
         author      = "Turki Almalki"
         description = "Unpacked AsyncRAT client: encryption salt shared with Quasar RAT, plus strings Quasar does not have"
         date        = "2026-12-24"
+        reference   = "https://turkisecurity.com/posts/asyncrat-googleupdate/"
         hash1       = "047789a2bfe09197bc3b8023d0ac23f932fe20d7d4db49cfd3f39a96988348ac"
 
     strings:
