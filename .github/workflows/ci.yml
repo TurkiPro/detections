@@ -20,7 +20,7 @@ jobs:
           if [ ${#files[@]} -eq 0 ]; then echo "No YARA rules found" && exit 1; fi
           for f in "${files[@]}"; do
             echo "::group::$f"
-            yara --fail-on-warning "$f" /dev/null
+            yara --fail-on-warnings "$f" /dev/null
             echo "::endgroup::"
           done
 
