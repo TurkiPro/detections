@@ -25,4 +25,4 @@ Every push runs two checks:
 
 ## License
 
-Detection Rule License (DRL) 1.1. Free to use with attribution.
+[Detection Rule License (DRL) 1.1](LICENSE.md). Free to use with attribution.
