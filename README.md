@@ -1,6 +1,6 @@
 # detections
 
-YARA and Sigma detection rules by Turki Almalki. Most rules come out of analysis write-ups published at [turkisecurity.com](https://turkisecurity.com) — where they do, the rule's `reference` metadata links to the post.
+YARA and Sigma detection rules by Turki Almalki. Most of them come from the write-ups on [turkisecurity.com](https://turkisecurity.com).
 
 ## Layout
 
@@ -13,8 +13,8 @@ YARA and Sigma detection rules by Turki Almalki. Most rules come out of analysis
 
 Every push runs two checks:
 
-- **YARA** — each `.yar` file is compiled with `yara --fail-on-warning`; a rule that doesn't compile (or warns) fails the build.
-- **Sigma** — `sigma check` (from [sigma-cli](https://github.com/SigmaHQ/sigma-cli)) validates every rule against the Sigma specification.
+- **YARA:** each `.yar` file is compiled with `yara --fail-on-warnings`. Any error or warning fails the build.
+- **Sigma:** each rule is checked with `sigma check` from [sigma-cli](https://github.com/SigmaHQ/sigma-cli).
 
 ## Conventions
 
@@ -25,4 +25,4 @@ Every push runs two checks:
 
 ## License
 
-Detection Rule License (DRL) 1.1 — free to use with attribution.
+Detection Rule License (DRL) 1.1. Free to use with attribution.
